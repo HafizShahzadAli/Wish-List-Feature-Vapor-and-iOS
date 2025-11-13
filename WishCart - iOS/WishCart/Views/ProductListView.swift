@@ -17,13 +17,13 @@ struct ProductListView: View {
 
     // Grid layout configuration
     private let gridColumns = [
-        GridItem(.flexible(), spacing: 12),
-        GridItem(.flexible(), spacing: 12)
+        GridItem(.flexible(), spacing: 5),
+        GridItem(.flexible(), spacing: 5)
     ]
 
-    init(viewModel: ProductsViewModel = ProductsViewModel()) {
-        _viewModel = StateObject(wrappedValue: viewModel)
-    }
+    init(apiService: WishCartAPI = APIService()) {
+            _viewModel = StateObject(wrappedValue: ProductsViewModel(apiService: apiService))
+        }
 
     var body: some View {
         NavigationStack {
@@ -32,7 +32,9 @@ struct ProductListView: View {
                 ScrollView {
                     LazyVGrid(columns: gridColumns, spacing: 16) {
                         ForEach($viewModel.products) { $product in
-                            ProductGridItem(product: $product, viewModel: viewModel)
+                            ProductGridItem(product: $product, onToggleFavourite: {
+                                viewModel.toggleFavourite(for: product, userID: session.userID)
+                            })
                         }
                     }
                     .padding(.horizontal, 12)
@@ -76,6 +78,6 @@ struct ProductListView: View {
 }
 
 #Preview {
-    ProductListView(viewModel: ProductsViewModel())
+    ProductListView()
         .environmentObject(SessionManager(userID: "demo"))
 }

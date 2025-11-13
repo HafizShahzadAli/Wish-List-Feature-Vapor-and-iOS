@@ -30,7 +30,7 @@ struct ProductMetaDataView: View {
                 .foregroundColor(.secondary)
                 .accessibilityLabel("Price \(product.price.formatted()) AED")
 
-            if product.isNewArrival {
+         
                 Text("NEW")
                     .font(.system(.caption2, design: .rounded).weight(.bold))
                     .padding(.horizontal, 6)
@@ -38,7 +38,6 @@ struct ProductMetaDataView: View {
                     .background(Color.gray.opacity(0.2))
                     .cornerRadius(4)
                     .accessibilityLabel("New arrival")
-            }
         }
         .frame(maxHeight: .infinity, alignment: .top)
         .padding(.leading, 5)

@@ -22,9 +22,8 @@ struct WishCartApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ProductListView(
-                viewModel: ProductsViewModel(apiService: APIService(configuration: apiConfiguration))
-            )
+            ProductListView()
+            
             .environmentObject(session)
         }
     }

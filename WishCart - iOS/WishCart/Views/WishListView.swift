@@ -11,6 +11,15 @@ import SwiftUI
 struct WishListView: View {
     @ObservedObject var viewModel: ProductsViewModel
     @EnvironmentObject private var session: SessionManager
+    
+    // Half screen dimensions with safe area consideration
+     private var imageWidth: CGFloat {
+         (UIScreen.main.bounds.width - 32) / 2 // Accounting for padding
+     }
+     
+     private var imageHeight: CGFloat {
+         imageWidth * 1.5 // Maintain 3:4 aspect ratio
+     }
 
     var body: some View {
         ZStack {
@@ -20,13 +29,13 @@ struct WishListView: View {
                     HStack(alignment: .top, spacing: 16) {
                         // Product image
                         ProductImageView(imageUrl: item.imageUrl)
-                            .frame(width: 120)
+                            .frame(width: imageWidth , height: imageHeight)
                             .accessibilityHidden(true)
 
                         // Product details
                         ProductMetaDataView(product: item)
                     }
-                    .padding(.vertical, 8)
+                 
                 }
                 .onDelete { indexSet in
                     Task {
